@@ -1,0 +1,14 @@
+<mvc:View
+  controllerName="my.agent.chat.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+  <Page title="AI Chat">
+    <content>
+      <VBox class="sapUiMediumMargin" width="100%">
+        <Input id="userInput" placeholder="Type your question..." width="100%" />
+        <Button text="Send" type="Emphasized" press=".onSend" class="sapUiSmallMarginTop" />
+        <Text id="responseText" text="Response will appear here..." class="sapUiMediumMarginTop" />
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

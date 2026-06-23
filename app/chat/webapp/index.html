@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI Chat</title>
+  <script
+    id="sap-ui-bootstrap"
+    src="https://ui5.sap.com/resources/sap-ui-core.js"
+    data-sap-ui-libs="sap.m"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-async="true">
+  </script>
+  <style>
+    html, body, #content {
+      height: 100%;
+      margin: 0;
+    }
+  </style>
+  <script>
+    sap.ui.getCore().attachInit(function () {
+      const oInput = new sap.m.Input({
+        width: "100%",
+        placeholder: "Ask something..."
+      });
+
+      const oOutput = new sap.m.Text({
+        text: "Response will appear here."
+      });
+
+      const oButton = new sap.m.Button({
+        text: "Send",
+        type: "Emphasized",
+        press: async function () {
+          const sText = oInput.getValue().trim();
+          if (!sText) {
+            oOutput.setText("Type something first.");
+            return;
+          }
+
+          oOutput.setText("Thinking...");
+
+          try {
+            const res = await fetch("/odata/v4/ai/chat", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({ input: sText })
+            });
+
+            const data = await res.json();
+            oOutput.setText(data.value || JSON.stringify(data));
+          } catch (e) {
+            oOutput.setText("Error: " + e.message);
+          }
+        }
+      });
+
+      new sap.m.Page({
+        title: "AI Chat",
+        content: [
+          new sap.m.VBox({
+            width: "100%",
+            items: [oInput, oButton, oOutput]
+          }).addStyleClass("sapUiLargeMargin")
+        ]
+      }).placeAt("content");
+    });
+  </script>
+</head>
+<body class="sapUiBody">
+  <div id="content"></div>
+</body>
+</html>
